@@ -125,6 +125,29 @@ type Inventory []struct {
 }
 ```
 
+# Resources on: /ivp
+## /meters
+```go
+type Meters []struct {
+	Eid             int           `json:"eid"`
+	State           string        `json:"state"`
+	MeasurementType string        `json:"measurementType"`
+	PhaseMode       string        `json:"phaseMode"`
+	PhaseCount      int           `json:"phaseCount"`
+	MeteringStatus  string        `json:"meteringStatus"`
+	StatusFlags     []interface{} `json:"statusFlags"`
+}
+```
+## /ivp/peb/reportsettings
+```go
+type ReportSettings struct {
+	Reportsettings struct {
+		Bandwidth         string `json:"bandwidth"`
+		DiagDurationMins  int    `json:"diag_duration_mins"`
+		DiagRemainingSecs int    `json:"diag_remaining_secs"`
+	} `json:"reportsettings"`
+}
+```
 # Resources on: api/v1/production
 ## /api/v1/production/inverters
 ```go
@@ -154,5 +177,9 @@ type InverterStatus []struct {
 ```
 ## /installer/pcu_comm_check
 ```go
-type map[string]int // (Ab)uses the root dictionary for <serialnumber>:<check status> e.g.: {"1245": 5, "1236": 5, ...}
+type map[string]int // (Ab)uses the root dictionary for <PCU serial number>:<check status> e.g.: {"1245": 5, "1236": 5, ...}
+                    // Also includes the serial number for the NSRB in the same structure
 ```
+
+# Resources on /admin/
+## /admin/lib/wireless_display.json?site_info=1
