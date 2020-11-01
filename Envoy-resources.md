@@ -1,7 +1,7 @@
 # Introduction
 Hi!
 
-I'm reverse engineering my Envoy-S, since they appear to be undocumented and I want access to it. 
+I'm reverse engineering my Envoy-S, since they appear to be undocumented and I want access to it. All resources here are unauthenticated
 
 # Resources on `/`
 All "resources" are constructed from running something along the lines of: `curl -s http://192.168.1.117/<resource>`.
