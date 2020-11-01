@@ -152,3 +152,7 @@ type InverterStatus []struct {
 	Message          string `json:"message"`
 }
 ```
+## /installer/pcu_comm_check
+```go
+type map[string]int // (Ab)uses the root dictionary for <serialnumber>:<check status> e.g.: {"1245": 5, "1236": 5, ...}
+```
