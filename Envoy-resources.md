@@ -1,4 +1,13 @@
-## Resource: /production.json?details=1
+# Introduction
+Hi!
+
+I'm reverse engineering my Envoy-S, since they appear to be undocumented and I want access to it. 
+
+# Resources on `/`
+All "resources" are constructed from running something along the lines of: `curl -s http://192.168.1.117/<resource>`.
+
+## Resource: `/production.json?details=1`
+
 ```go
 type Production struct {
 	Production []struct {
@@ -113,5 +122,33 @@ type Inventory []struct {
 		Provisioned   bool `json:"provisioned"`
 		Operating     bool `json:"operating"`
 	} `json:"devices"`
+}
+```
+
+# Resources on: api/v1/production
+## /api/v1/production/inverters
+```go
+type ProductionInverters []struct {
+	SerialNumber    string `json:"serialNumber"`
+	LastReportDate  int    `json:"lastReportDate"`
+	DevType         int    `json:"devType"`
+	LastReportWatts int    `json:"lastReportWatts"`
+	MaxReportWatts  int    `json:"maxReportWatts"`
+}
+```
+
+# Resources on: /installer
+## /installer/agf/inverters_status.json
+```go
+type InverterStatus []struct {
+	SerialNum        string `json:"serial_num"`
+	DeviceType       string `json:"device_type"`
+	DeviceRecordType string `json:"device_record_type"`
+	AdminState       int    `json:"admin_state"`
+	PhInd            string `json:"ph_ind"`
+	GcpaPhInd        string `json:"gcpa_ph_ind"`
+	ManPhInd         string `json:"man_ph_ind"`
+	Status           int    `json:"status"`
+	Message          string `json:"message"`
 }
 ```
