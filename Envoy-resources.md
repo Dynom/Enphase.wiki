@@ -180,6 +180,3 @@ type InverterStatus []struct {
 type map[string]int // (Ab)uses the root dictionary for <PCU serial number>:<check status> e.g.: {"1245": 5, "1236": 5, ...}
                     // Also includes the serial number for the NSRB in the same structure
 ```
-
-# Resources on /admin/
-## /admin/lib/wireless_display.json?site_info=1
