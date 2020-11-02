@@ -126,7 +126,7 @@ type Inventory []struct {
 ```
 
 # Resources on: /ivp
-## /meters
+## /ivp/meters
 ```go
 type Meters []struct {
 	Eid             int           `json:"eid"`
